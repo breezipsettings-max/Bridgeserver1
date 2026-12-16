@@ -142,6 +142,11 @@ app.get('/', (req, res) => {
     res.send('Server 2 (Backup WS & Telegram Broadcaster) Online');
 });
 
+// Lightweight keep-alive endpoint for cron jobs
+app.get('/ping', (req, res) => {
+    res.status(200).send('pong');
+});
+
 app.get('/active-players', (req, res) => {
     const clients = [];
     const seenIds = new Set();
