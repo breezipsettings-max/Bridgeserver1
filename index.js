@@ -1106,7 +1106,6 @@ wss.on('connection', (ws) => {
 // =============================================================================
 'use strict';
 
-const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -1257,6 +1256,7 @@ const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 's
 function html(res, body) { send(res, 200, body, 'text/html; charset=utf-8', { 'Content-Security-Policy': CSP }); }
 
 function readJson(req, cb, allowForm) {
+  if (req._body && req.body) return cb(null, req.body);
   const ct = String(req.headers['content-type'] || '');
   let size = 0; const chunks = [];
   req.on('data', function (c) {
@@ -1942,12 +1942,16 @@ function route(req, res) {
   return send(res, 404, 'Not found');
 }
 
-const server = http.createServer(function (req, res) {
+// TF2C routes are served by the same Express app / same port as the Roblox server
+const TF2C_PATH_RE = /^\/(app|login|logout|api|poll|report|health|map\/check|server\/check|app\/check|bat\/check)(\/|$)/;
+app.use(function (req, res, next) {
+  if (!TF2C_PATH_RE.test(req.path)) return next();
   try { route(req, res); } catch (e) {
     try { send(res, 500, 'Server error'); } catch (e2) { /* ignore */ }
     console.error(e);
   }
 });
+
 server.requestTimeout = 15000;
 server.listen(PORT, function () {
   console.log('TF2C FastDL bridge ' + VERSION + ' on port ' + PORT + (TOKEN ? ' (login required)' : ' (OPEN - set ACCESS_TOKEN to lock)'));
