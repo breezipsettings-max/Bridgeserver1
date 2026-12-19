@@ -1101,22 +1101,8 @@ wss.on('connection', (ws) => {
 });
 
 // =============================================================================
-// TF2C FastDL - Cloud Bridge  v3.0   (single file, no npm dependencies)
-//
-// WHAT THIS FILE DOES (honest summary)
-//   * Serves the control panel at  /app  (themed like Windows 1.0 ... Windows 11).
-//   * Keeps a map queue, the chosen server / download method and the chosen theme
-//     IN MEMORY (plus a best-effort data.json next to this file).
-//   * The desktop app (TF2C_MAP_download.bat) asks  GET /poll  every few seconds
-//     and gets everything that is waiting for it in one reply, then reports back
-//     with  POST /report  so the panel can show "installed / not found / error".
-//   * Optional login: set the environment variable ACCESS_TOKEN (Render ->
-//     Environment).  When it is set, the panel asks for it as a password and the
-//     desktop app must send the same value (Settings -> Access token).
-//     When it is NOT set the panel is open, exactly like before.
-//   * Nothing is sent anywhere else.  No database, no third-party packages.
-//
-// Render: Build command  (empty)   Start command  node server.js
+// TF2C FastDL - Cloud Bridge  v3.0
+// THIS IS NOT ROBLOX RELATED!! DO NOT TOUCH
 // =============================================================================
 'use strict';
 
